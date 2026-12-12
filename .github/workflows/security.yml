@@ -1,0 +1,112 @@
+name: Security
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a PR cancels its previous run; runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Plain CI jobs: findings fail the job and reports are uploaded as workflow
+# artifacts. Nothing is sent to GitHub Security / Code Scanning.
+jobs:
+  slither:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Install Slither
+        run: pipx install slither-analyzer==0.11.6
+
+      - name: Run Slither (fails on high severity)
+        run: >
+          slither .
+          --filter-paths '(lib|test|script)/'
+          --fail-high
+          --json slither-report.json
+          --checklist > slither-report.md
+
+      - name: Add report to job summary
+        if: always()
+        run: cat slither-report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: slither-report
+          path: |
+            contracts/slither-report.json
+            contracts/slither-report.md
+          retention-days: 14
+          if-no-files-found: ignore
+
+  npm-audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Reads package-lock.json only; no install needed.
+      - name: Audit dependencies (fails on high severity)
+        run: npm audit --audit-level=high
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.30.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # scan the full history, not just the last commit
+
+      - name: Install gitleaks
+        working-directory: ${{ runner.temp }}
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLO "${base}/${tarball}"
+          curl -fsSLO "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          sha256sum --ignore-missing -c "gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          tar -xzf "${tarball}" gitleaks
+          echo "${RUNNER_TEMP}" >> "$GITHUB_PATH"
+
+      # Uses .gitleaks.toml from the repo root. --redact keeps secrets out of logs and the report.
+      - name: Scan for secrets
+        run: >
+          gitleaks git .
+          --redact
+          --verbose
+          --no-banner
+          --report-format json
+          --report-path gitleaks-report.json
+
+      - name: Upload report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gitleaks-report
+          path: gitleaks-report.json
+          retention-days: 14
+          if-no-files-found: ignore
