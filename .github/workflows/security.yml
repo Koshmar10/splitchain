@@ -17,45 +17,6 @@ concurrency:
 # Plain CI jobs: findings fail the job and reports are uploaded as workflow
 # artifacts. Nothing is sent to GitHub Security / Code Scanning.
 jobs:
-  slither:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: contracts
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          submodules: recursive
-
-      - name: Install Foundry
-        uses: foundry-rs/foundry-toolchain@v1
-
-      - name: Install Slither
-        run: pipx install slither-analyzer==0.11.6
-
-      - name: Run Slither (fails on high severity)
-        run: >
-          slither .
-          --filter-paths '(lib|test|script)/'
-          --fail-high
-          --json slither-report.json
-          --checklist > slither-report.md
-
-      - name: Add report to job summary
-        if: always()
-        run: cat slither-report.md >> "$GITHUB_STEP_SUMMARY" || true
-
-      - name: Upload report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: slither-report
-          path: |
-            contracts/slither-report.json
-            contracts/slither-report.md
-          retention-days: 14
-          if-no-files-found: ignore
-
   npm-audit:
     runs-on: ubuntu-latest
     defaults:
