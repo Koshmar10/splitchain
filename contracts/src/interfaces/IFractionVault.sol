@@ -25,6 +25,12 @@ interface IFractionVault {
 
     function buyFractions(uint256 amount) external payable;
 
+    function buyout() external payable;
+
+    function redeem() external;
+
+    function withdraw() external;
+
     function status() external view returns (Status);
 
     function availableFractions() external view returns (uint256);
