@@ -1,4 +1,4 @@
-/* Tokenii din design system (canvas „Userflow”, secțiunea Design system). */
+/* Tokenii din design system (canvas "Userflow", sectiunea Design system). */
 
 :root {
   /* Tipografie */
@@ -16,7 +16,7 @@
   --text-caption: 600 12px / 1.4 var(--font-sans);
   --text-mono: 400 14px / 1.5 var(--font-mono);
 
-  /* Spațiere */
+  /* Spatiere */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
@@ -24,7 +24,7 @@
   --space-5: 32px;
   --space-6: 48px;
 
-  /* Colțuri */
+  /* Colturi */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -33,12 +33,12 @@
   --shadow-sm: 0 1px 3px rgb(2 24 43 / 0.08);
   --shadow-md: 0 8px 24px rgb(2 24 43 / 0.18);
 
-  /* Layout desktop: conținut 1344px, 3 coloane de 432px */
+  /* Layout desktop: continut 1344px, 3 coloane de 432px */
   --content-max-width: 1344px;
 }
 
-/* Breakpoints (variabilele CSS nu merg în @media, deci se scriu ca valori):
-   mobil ≤ 767px · tabletă 768–1279px · desktop ≥ 1280px */
+/* Breakpoints (variabilele CSS nu merg in @media, deci se scriu ca valori):
+   mobil ≤ 767px · tableta 768–1279px · desktop ≥ 1280px */
 
 :root,
 [data-theme="light"] {

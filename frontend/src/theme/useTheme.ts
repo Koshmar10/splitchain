@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 export type Theme = 'light' | 'dark'
 
-// Aceeași cheie ca în scriptul din index.html.
+// Aceeasi cheie ca in scriptul din index.html.
 const STORAGE_KEY = 'splitchain-theme'
 const darkQuery = '(prefers-color-scheme: dark)'
 
@@ -26,7 +26,7 @@ export function useTheme() {
     applyTheme(theme)
   }, [theme])
 
-  // Fără o alegere salvată, tema urmează sistemul și când acesta se schimbă.
+  // Fara o alegere salvata, tema urmeaza sistemul si cand acesta se schimba.
   useEffect(() => {
     const query = window.matchMedia(darkQuery)
     const onChange = () => {
