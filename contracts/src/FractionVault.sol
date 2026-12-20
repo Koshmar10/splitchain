@@ -23,6 +23,20 @@ contract FractionVault is ERC721Holder {
     uint256 public immutable reservePrice; // wei
 
     Status public status;
+    uint256 public fractionsSold;
+    uint256 public sellerProceeds; // wei, retras de vanztor
+
+    event FractionsBought(address indexed buyer, uint256 amount, uint256 paid, uint256 fractionsSold);
+
+    error ListingNotOpen(Status status);
+    error ZeroAmount();
+    error NotEnoughFractions(uint256 requested, uint256 available);
+    error WrongPayment(uint256 expected, uint256 sent);
+
+    modifier whenOpen() {
+        if (status != Status.Open) revert ListingNotOpen(status);
+        _;
+    }
 
     constructor(
         address _seller,
@@ -44,5 +58,25 @@ contract FractionVault is ERC721Holder {
         // Tokenul e creat aici ca să aibă acest vault drept singurul care face mint / burn.
         fractionToken = new FractionToken(_tokenName, _tokenSymbol, address(this));
         status = Status.Open;
+    }
+
+    function buyFractions(uint256 amount) external payable whenOpen {
+        if (amount == 0) revert ZeroAmount();
+        uint256 available = availableFractions();
+        if (amount > available) revert NotEnoughFractions(amount, available);
+        uint256 cost = amount * pricePerFraction;
+        if (msg.value != cost) revert WrongPayment(cost, msg.value);
+
+        fractionsSold += amount;
+        sellerProceeds += msg.value;
+        if (fractionsSold == totalFractions) status = Status.SoldOut;
+
+        emit FractionsBought(msg.sender, amount, msg.value, fractionsSold);
+
+        fractionToken.mint(msg.sender, amount);
+    }
+
+    function availableFractions() public view returns (uint256) {
+        return totalFractions - fractionsSold;
     }
 }
