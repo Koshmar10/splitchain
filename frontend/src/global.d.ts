@@ -11,7 +11,7 @@ type InjectedProvider = Eip1193Provider & {
 
 declare global {
   interface Window {
-    // undefined când nu e instalat niciun portofel
+    // undefined cand nu e instalat niciun portofel
     ethereum?: InjectedProvider
   }
 

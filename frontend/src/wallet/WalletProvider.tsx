@@ -3,7 +3,7 @@ import { BrowserProvider, getAddress } from 'ethers'
 import { expectedNetwork, toHexChainId } from '../config/network.ts'
 import { WalletContext, type WalletState, type WalletStatus } from './WalletContext.ts'
 
-// Setat la „Deconectează”, ca la refresh să nu ne reconectăm singuri.
+// Setat la "Deconecteaza", ca la refresh sa nu ne reconectam singuri.
 const DISCONNECTED_KEY = 'splitchain-wallet-disconnected'
 
 // Coduri de eroare EIP-1193 / MetaMask
@@ -17,7 +17,7 @@ function errorCode(error: unknown): number | undefined {
 
 export function WalletProvider({ children }: { children: ReactNode }) {
   const ethereum = window.ethereum
-  // „any”: providerul acceptă schimbarea rețelei în loc să arunce erori.
+  // "any": providerul accepta schimbarea retelei in loc sa arunce erori.
   const provider = useMemo(() => (ethereum ? new BrowserProvider(ethereum, 'any') : null), [ethereum])
 
   const [address, setAddress] = useState<string | null>(null)
@@ -36,7 +36,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setAddress(accounts[0] ? getAddress(accounts[0]) : null)
   }, [])
 
-  // La pornire: contul deja autorizat, fără popup.
+  // La pornire: contul deja autorizat, fara popup.
   useEffect(() => {
     if (!ethereum) return
     const restore = async () => {
@@ -47,7 +47,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     restore().catch(() => {})
   }, [ethereum, readChainId, applyAccounts])
 
-  // Schimbări făcute din MetaMask.
+  // Schimbari facute din MetaMask.
   useEffect(() => {
     if (!ethereum) return
     const onAccounts = (accounts: string[]) => {
@@ -62,7 +62,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     }
   }, [ethereum, applyAccounts])
 
-  // Soldul: la schimbarea contului / rețelei și la fiecare bloc nou.
+  // Soldul: la schimbarea contului / retelei si la fiecare bloc nou.
   useEffect(() => {
     if (!provider || !address) return
     let cancelled = false
@@ -98,7 +98,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(DISCONNECTED_KEY, '1')
     setAddress(null)
     setBalance(null)
-    // Revocă permisiunea, ca următorul „Conectează” să ceară din nou acordul.
+    // Revoca permisiunea, ca urmatorul "Conecteaza" sa ceara din nou acordul.
     await ethereum
       ?.request({ method: 'wallet_revokePermissions', params: [{ eth_accounts: {} }] })
       .catch(() => {})
@@ -112,7 +112,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       await ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: chainIdHex }] })
     } catch (e) {
       if (errorCode(e) === UNKNOWN_CHAIN) {
-        // MetaMask nu știe rețeaua: o adăugăm (și o selectăm).
+        // MetaMask nu stie reteaua: o adaugam (si o selectam).
         await ethereum
           .request({
             method: 'wallet_addEthereumChain',

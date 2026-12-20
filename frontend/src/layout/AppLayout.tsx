@@ -24,7 +24,7 @@ export function AppLayout() {
 
           <nav className="header__nav" aria-label="Navigare principală">
             {navItems.map((item) => (
-              // `end`: /sell nu e activ și pe /sell/new
+              // `end`: /sell nu e activ si pe /sell/new
               <NavLink key={item.to} to={item.to} end className="header__link">
                 {item.label}
               </NavLink>

@@ -1,4 +1,4 @@
-// Aceleași valori ca în tokens.css, pentru cod TS (ex. window.matchMedia).
+// Aceleasi valori ca in tokens.css, pentru cod TS (ex. window.matchMedia).
 export const breakpoints = {
   mobileMax: 767,
   tabletMin: 768,

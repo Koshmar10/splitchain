@@ -25,7 +25,7 @@ if (!networks[chainId]) {
   throw new Error(`VITE_CHAIN_ID=${chainId} nu e o rețea cunoscută (${Object.keys(networks).join(', ')})`)
 }
 
-// Rețeaua pe care trebuie să fie portofelul.
+// Reteaua pe care trebuie sa fie portofelul.
 export const expectedNetwork: NetworkConfig = networks[chainId]
 
 export const toHexChainId = (id: number) => `0x${id.toString(16)}`
