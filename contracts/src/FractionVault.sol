@@ -118,6 +118,8 @@ contract FractionVault is ERC721Holder, ReentrancyGuard, IFractionVault {
 
         fractionToken.burn(msg.sender, fractions);
 
+        // fals pozitiv: fiecare primește doar plata pentru fracțiunile arse mai sus
+        // slither-disable-next-line arbitrary-send-eth
         (bool ok,) = msg.sender.call{value: payout}("");
         if (!ok) revert TransferFailed();
     }
