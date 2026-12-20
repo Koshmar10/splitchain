@@ -4,11 +4,12 @@ pragma solidity ^0.8.24;
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {ERC721URIStorage} from "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import {IAssetNFT} from "./interfaces/IAssetNFT.sol";
 
 /// @title AssetNFT
 /// @notice Un NFT = un activ real (un tablou, o mașină, ...).
 ///         Fiecare NFT păstrează un link (tokenURI) către descrierea lui pe IPFS.
-contract AssetNFT is ERC721URIStorage, Ownable {
+contract AssetNFT is ERC721URIStorage, Ownable, IAssetNFT {
     // Id-ul pe care îl va primi următorul NFT: 0, 1, 2, ...
     uint256 public nextTokenId;
 

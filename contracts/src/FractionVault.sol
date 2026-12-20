@@ -3,16 +3,13 @@ pragma solidity ^0.8.24;
 
 import {ERC721Holder} from "@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol";
 import {FractionToken} from "./FractionToken.sol";
+import {IAssetNFT} from "./interfaces/IAssetNFT.sol";
+import {IFractionVault} from "./interfaces/IFractionVault.sol";
+import {PayoutMath} from "./libraries/PayoutMath.sol";
 
 /// @title FractionVault
 /// @notice Vault-ul unei listări: ține NFT-ul activului, datele listării și starea ei.
-contract FractionVault is ERC721Holder {
-    enum Status {
-        Open,
-        SoldOut,
-        BoughtOut
-    }
-
+contract FractionVault is ERC721Holder, IFractionVault {
     address public immutable seller;
     address public immutable assetNft;
     uint256 public immutable tokenId;
@@ -24,7 +21,7 @@ contract FractionVault is ERC721Holder {
 
     Status public status;
     uint256 public fractionsSold;
-    uint256 public sellerProceeds; // wei, retras de vanztor
+    uint256 public sellerProceeds; // wei, retras de vânzător
 
     event FractionsBought(address indexed buyer, uint256 amount, uint256 paid, uint256 fractionsSold);
 
@@ -78,5 +75,24 @@ contract FractionVault is ERC721Holder {
 
     function availableFractions() public view returns (uint256) {
         return totalFractions - fractionsSold;
+    }
+
+    function getListingInfo() external view returns (ListingInfo memory info) {
+        info.vault = address(this);
+        info.seller = seller;
+        info.fractionToken = address(fractionToken);
+        info.tokenId = tokenId;
+        info.tokenURI = IAssetNFT(assetNft).tokenURI(tokenId);
+        info.totalFractions = totalFractions;
+        info.fractionsSold = fractionsSold;
+        info.pricePerFraction = pricePerFraction;
+        info.reservePrice = reservePrice;
+        info.sellerProceeds = sellerProceeds;
+        info.status = status;
+    }
+
+    function getHolding(address holder) external view returns (uint256 fractions, uint256 redeemValue) {
+        fractions = fractionToken.balanceOf(holder);
+        redeemValue = PayoutMath.redeemPayout(fractions, totalFractions, reservePrice);
     }
 }
