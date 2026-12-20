@@ -25,7 +25,7 @@ contract FractionVault is ERC721Holder {
     Status public status;
     uint256 public fractionsSold;
     uint256 public sellerProceeds; // wei, retras de vanztor
-  
+
     event FractionsBought(address indexed buyer, uint256 amount, uint256 paid, uint256 fractionsSold);
 
     error ListingNotOpen(Status status);
