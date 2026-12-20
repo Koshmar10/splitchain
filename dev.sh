@@ -8,13 +8,13 @@
 # Usage:  ./dev.sh
 # Options (environment variables):
 #   ANVIL_PORT=8545                        port of the local node
-#   DEPLOY_SCRIPT=script/Counter.s.sol     forge script to run, relative to contracts/
+#   DEPLOY_SCRIPT=script/Deploy.s.sol     forge script to run, relative to contracts/
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ANVIL_PORT="${ANVIL_PORT:-8545}"
 RPC_URL="http://127.0.0.1:${ANVIL_PORT}"
-DEPLOY_SCRIPT="${DEPLOY_SCRIPT:-script/Counter.s.sol}"
+DEPLOY_SCRIPT="${DEPLOY_SCRIPT:-script/Deploy.s.sol}"
 # anvil account 0. This key is public: use it only on the local network.
 ANVIL_KEY="0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
 LOG_DIR="$ROOT/contracts/.logs"
@@ -63,7 +63,7 @@ if ! (cd "$ROOT/contracts" && forge script "$DEPLOY_SCRIPT" --rpc-url "$RPC_URL"
   echo "Deploy failed (log: contracts/.logs/deploy.log)" >&2
   exit 1
 fi
-grep -E "ONCHAIN EXECUTION|deployed|Contract Address" "$LOG_DIR/deploy.log" || true
+grep -E "ONCHAIN EXECUTION|ListingFactory:|AssetNFT:" "$LOG_DIR/deploy.log" || true
 
 # 3. Frontend (runs until Ctrl+C).
 echo "==> Starting the frontend"

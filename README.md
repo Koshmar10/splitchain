@@ -26,7 +26,7 @@ Options:
 
 ```bash
 ANVIL_PORT=8546 ./dev.sh                               # another port
-DEPLOY_SCRIPT=script/Deploy.s.sol ./dev.sh             # another forge script
+DEPLOY_SCRIPT=script/Other.s.sol ./dev.sh              # another forge script (default: script/Deploy.s.sol)
 ```
 
 ### MetaMask
