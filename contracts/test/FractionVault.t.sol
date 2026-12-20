@@ -4,6 +4,7 @@ pragma solidity ^0.8.24;
 import {Test} from "forge-std/Test.sol";
 import {FractionVault} from "../src/FractionVault.sol";
 import {FractionToken} from "../src/FractionToken.sol";
+import {IFractionVault} from "../src/interfaces/IFractionVault.sol";
 
 contract FractionVaultTest is Test {
     FractionVault public vault;
@@ -34,7 +35,7 @@ contract FractionVaultTest is Test {
         assertEq(vault.fractionsSold(), 0);
         assertEq(vault.availableFractions(), N);
         assertEq(vault.sellerProceeds(), 0);
-        assertEq(uint256(vault.status()), uint256(FractionVault.Status.Open));
+        assertEq(uint256(vault.status()), uint256(IFractionVault.Status.Open));
     }
 
     function test_BuyFractions() public {
@@ -47,7 +48,7 @@ contract FractionVaultTest is Test {
         assertEq(vault.sellerProceeds(), 3 * PRICE);
         assertEq(address(vault).balance, 3 * PRICE);
         assertEq(alice.balance, 10 ether - 3 * PRICE);
-        assertEq(uint256(vault.status()), uint256(FractionVault.Status.Open));
+        assertEq(uint256(vault.status()), uint256(IFractionVault.Status.Open));
     }
 
     function test_BuyFractions_EmitsFractionsBought() public {
@@ -65,7 +66,7 @@ contract FractionVaultTest is Test {
         assertEq(vault.fractionsSold(), N);
         assertEq(vault.availableFractions(), 0);
         assertEq(vault.sellerProceeds(), N * PRICE);
-        assertEq(uint256(vault.status()), uint256(FractionVault.Status.SoldOut));
+        assertEq(uint256(vault.status()), uint256(IFractionVault.Status.SoldOut));
     }
 
     function test_BuyFractions_RevertWhen_Overbuy() public {
@@ -98,8 +99,21 @@ contract FractionVaultTest is Test {
         _buy(alice, N);
 
         vm.prank(bob);
-        vm.expectRevert(abi.encodeWithSelector(FractionVault.ListingNotOpen.selector, FractionVault.Status.SoldOut));
+        vm.expectRevert(abi.encodeWithSelector(FractionVault.ListingNotOpen.selector, IFractionVault.Status.SoldOut));
         vault.buyFractions{value: PRICE}(1);
+    }
+
+    function test_GetHolding() public {
+        _buy(alice, 3);
+
+        // 3 * 1.2 ether / 10 = 0.36 ether
+        (uint256 fractions, uint256 redeemValue) = vault.getHolding(alice);
+        assertEq(fractions, 3);
+        assertEq(redeemValue, 0.36 ether);
+
+        (fractions, redeemValue) = vault.getHolding(bob);
+        assertEq(fractions, 0);
+        assertEq(redeemValue, 0);
     }
 
     function test_BuyFractions_RevertKeepsStateUnchanged() public {
