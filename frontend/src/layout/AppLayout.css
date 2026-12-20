@@ -11,6 +11,7 @@
 }
 
 .header__inner,
+.banners,
 .page {
   max-width: var(--content-max-width);
   margin: 0 auto;
@@ -54,6 +55,12 @@
   border-bottom-color: currentColor;
 }
 
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
 .header__theme {
   width: 40px;
   height: 40px;
@@ -75,6 +82,7 @@
 
 @media (max-width: 767px) {
   .header__inner,
+  .banners,
   .page {
     padding-inline: var(--space-3);
   }
@@ -92,7 +100,7 @@
     overflow-x: auto;
   }
 
-  .header__theme {
+  .header__actions {
     margin-left: auto;
   }
 }

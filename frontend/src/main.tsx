@@ -8,9 +8,12 @@ import '@fontsource/jetbrains-mono/600.css'
 import './styles/tokens.css'
 import './styles/global.css'
 import { router } from './routes.tsx'
+import { WalletProvider } from './wallet/WalletProvider.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <WalletProvider>
+      <RouterProvider router={router} />
+    </WalletProvider>
   </StrictMode>,
 )

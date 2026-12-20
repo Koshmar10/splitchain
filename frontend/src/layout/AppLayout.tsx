@@ -1,5 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router'
 import { useTheme } from '../theme/useTheme.ts'
+import { WalletBanner } from '../wallet/WalletBanner.tsx'
+import { WalletButton } from '../wallet/WalletButton.tsx'
 import './AppLayout.css'
 
 const navItems = [
@@ -29,17 +31,24 @@ export function AppLayout() {
             ))}
           </nav>
 
-          <button
-            type="button"
-            className="header__theme"
-            onClick={toggleTheme}
-            aria-label={`Treci la tema ${nextTheme}`}
-            title={`Treci la tema ${nextTheme}`}
-          >
-            {theme === 'dark' ? '☀' : '☾'}
-          </button>
+          <div className="header__actions">
+            <WalletButton />
+            <button
+              type="button"
+              className="header__theme"
+              onClick={toggleTheme}
+              aria-label={`Treci la tema ${nextTheme}`}
+              title={`Treci la tema ${nextTheme}`}
+            >
+              {theme === 'dark' ? '☀' : '☾'}
+            </button>
+          </div>
         </div>
       </header>
+
+      <div className="banners">
+        <WalletBanner />
+      </div>
 
       <main className="page">
         <Outlet />
