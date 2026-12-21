@@ -14,7 +14,7 @@ const networks: Record<number, NetworkConfig> = {
   11155111: {
     chainId: 11155111,
     name: 'Sepolia',
-    rpcUrl: 'https://ethereum-sepolia-rpc.publicnode.com',
+    rpcUrl: 'https://rpc.sepolia.ethpandaops.io',
     explorerUrl: 'https://sepolia.etherscan.io',
   },
 }

@@ -5,7 +5,7 @@ import FractionVaultAbi from '../contracts/abi/FractionVault.json'
 import FractionTokenAbi from '../contracts/abi/FractionToken.json'
 import { expectedNetwork } from './network.ts'
 
-type DeployedAddresses = { ListingFactory: string; AssetNFT: string }
+type DeployedAddresses = { ListingFactory: string; AssetNFT: string; deployBlock: number }
 
 const allAddresses: Record<string, DeployedAddresses | undefined> = addresses
 const found = allAddresses[String(expectedNetwork.chainId)]

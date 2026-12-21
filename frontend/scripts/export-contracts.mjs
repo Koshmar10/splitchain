@@ -15,7 +15,13 @@ const deployTx = run.transactions.find((tx) => tx.contractName === 'ListingFacto
 const nft = deployTx.additionalContracts.find((c) => c.contractName === 'AssetNFT')
 const addressesFile = new URL('addresses.json', outDir)
 const addresses = existsSync(addressesFile) ? readJson(addressesFile) : {}
-addresses[chainId] = { ListingFactory: deployTx.contractAddress, AssetNFT: nft.address }
+// Blocul deploy-ului: de aici începem să citim istoricul de evenimente.
+const receipt = run.receipts.find((r) => r.transactionHash === deployTx.hash)
+addresses[chainId] = {
+  ListingFactory: deployTx.contractAddress,
+  AssetNFT: nft.address,
+  deployBlock: Number(receipt.blockNumber),
+}
 mkdirSync(new URL('abi/', outDir), { recursive: true })
 writeJson(addressesFile, addresses)
 

@@ -1,10 +1,12 @@
 {
   "31337": {
     "ListingFactory": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
-    "AssetNFT": "0xa16e02e87b7454126e5e10d957a927a7f5b5d2be"
+    "AssetNFT": "0xa16e02e87b7454126e5e10d957a927a7f5b5d2be",
+    "deployBlock": 1
   },
   "11155111": {
     "ListingFactory": "0x8b0600ff1550ee62afbaf8c92b1796261cdcd6b5",
-    "AssetNFT": "0x968e17c9e3ac703b9a968c6c64e5364c4a695c2f"
+    "AssetNFT": "0x968e17c9e3ac703b9a968c6c64e5364c4a695c2f",
+    "deployBlock": 12382042
   }
 }
