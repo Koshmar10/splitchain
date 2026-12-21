@@ -12,4 +12,8 @@ localhost = "http://127.0.0.1:8545"
 # Optional: set SEPOLIA_RPC_URL in contracts/.env to deploy on Sepolia.
 sepolia = "${SEPOLIA_RPC_URL}"
 
+[etherscan]
+# Pentru verificarea pe Etherscan; cheia se pune în contracts/.env.
+sepolia = { key = "${ETHERSCAN_API_KEY}" }
+
 # See more config options https://getfoundry.sh/config/reference/default-config

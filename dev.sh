@@ -2,7 +2,8 @@
 # Local development in one command:
 #   1. starts anvil (or reuses one already running on the port),
 #   2. deploys the contracts to it,
-#   3. runs the frontend dev server (Vite).
+#   3. exports the deployed addresses and ABIs to the frontend,
+#   4. runs the frontend dev server (Vite).
 # Ctrl+C stops the frontend and the anvil started by this script.
 #
 # Usage:  ./dev.sh
@@ -65,6 +66,10 @@ if ! (cd "$ROOT/contracts" && forge script "$DEPLOY_SCRIPT" --rpc-url "$RPC_URL"
 fi
 grep -E "ONCHAIN EXECUTION|ListingFactory:|AssetNFT:" "$LOG_DIR/deploy.log" || true
 
-# 3. Frontend (runs until Ctrl+C).
+# 3. Export addresses and ABIs.
+echo "==> Exporting addresses and ABIs to the frontend"
+node "$ROOT/frontend/scripts/export-contracts.mjs" 31337
+
+# 4. Frontend (runs until Ctrl+C).
 echo "==> Starting the frontend"
 npm --prefix "$ROOT/frontend" run dev
