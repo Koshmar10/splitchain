@@ -1,0 +1,100 @@
+.user-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 300px;
+  max-width: calc(100vw - 2 * var(--space-3));
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+}
+
+.user-menu__account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-menu__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--color-surface-2);
+}
+
+.user-menu__account-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.user-menu__network {
+  font: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.user-menu__divider {
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--color-border);
+}
+
+.user-menu__balance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-menu__balance-label {
+  font: var(--text-body-sm);
+  color: var(--color-text-muted);
+}
+
+.user-menu__link,
+.user-menu__disconnect {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--text-body-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.user-menu__link {
+  color: var(--color-link);
+}
+
+.user-menu__disconnect {
+  font-weight: var(--weight-semibold);
+  color: var(--color-error);
+}
+
+.user-menu__feedback {
+  margin-top: -8px;
+  font: var(--text-caption);
+  color: var(--color-success);
+}
+
+.user-menu__feedback--error {
+  color: var(--color-error);
+}
+
+/* Rămâne în pagină când e goală, ca cititoarele de ecran să anunțe mesajul. */
+.user-menu__feedback:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

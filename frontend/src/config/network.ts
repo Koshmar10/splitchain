@@ -29,3 +29,13 @@ if (!networks[chainId]) {
 export const expectedNetwork: NetworkConfig = networks[chainId]
 
 export const toHexChainId = (id: number) => `0x${id.toString(16)}`
+
+// Rețele pe care nu le folosim, dar le numim când portofelul e pe ele.
+const otherNetworkNames: Record<number, string> = {
+  1: 'Ethereum Mainnet',
+}
+
+export function networkName(id: number | null) {
+  if (id === null) return 'rețea necunoscută'
+  return networks[id]?.name ?? otherNetworkNames[id] ?? `rețeaua ${id}`
+}

@@ -61,6 +61,7 @@
   --color-info: #2f6fb0;
   --color-on-status: #ffffff;
   --color-header: #02182b;
+  --color-on-header: #e8f1f5;
   --color-on-header-muted: #9fb3c3;
   --color-highlight: #e0a93b;
   --color-on-highlight: #2a1e05;
@@ -95,6 +96,7 @@
   --color-info: #7fb2e8;
   --color-on-status: #161d24;
   --color-header: #161d24;
+  --color-on-header: #e6eaed;
   --color-on-header-muted: #9aa4ad;
   --color-highlight: #e0b35a;
   --color-on-highlight: #2a1e05;

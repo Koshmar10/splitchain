@@ -1,0 +1,27 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-row {
+  background: var(--color-surface);
+}
+
+.table-row + .table-row {
+  border-top: 1px solid var(--color-border);
+}
+
+.table-row:hover {
+  background: var(--color-surface-hover);
+}
+
+.table-row--selected,
+.table-row--selected:hover {
+  background: var(--color-surface-2);
+}
+
+.table-row > td {
+  padding: 14px var(--space-4);
+  font: var(--text-body-sm);
+  color: var(--color-text);
+}

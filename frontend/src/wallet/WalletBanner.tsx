@@ -1,37 +1,45 @@
-import { expectedNetwork } from '../config/network.ts'
+import { Alert } from '../components/ui/Alert.tsx'
+import { Button } from '../components/ui/Button.tsx'
+import { expectedNetwork, networkName } from '../config/network.ts'
 import { useWallet } from './useWallet.ts'
-import './wallet.css'
 
 export function WalletBanner() {
-  const { status, error, switchNetwork, clearError } = useWallet()
+  const { status, chainId, error, switchNetwork, clearError } = useWallet()
 
   return (
     <>
       {status === 'no-metamask' && (
-        <div className="banner banner--info" role="status">
-          <span>MetaMask nu este instalat. Ai nevoie de el ca să cumperi sau să listezi active.</span>
-          <a className="btn btn--primary" href="https://metamask.io/download/" target="_blank" rel="noreferrer">
-            Instalează MetaMask
-          </a>
-        </div>
+        <Alert
+          variant="info"
+          title="MetaMask nu este instalat"
+          text="Ai nevoie de extensia MetaMask (sau de MetaMask Mobile) ca să te conectezi și să cumperi fracțiuni."
+          action={
+            <Button href="https://metamask.io/download/" target="_blank" rel="noreferrer">
+              Instalează MetaMask
+            </Button>
+          }
+        />
       )}
 
       {status === 'wrong-network' && (
-        <div className="banner banner--warning" role="alert">
-          <span>Portofelul e pe altă rețea. Aplicația folosește {expectedNetwork.name}.</span>
-          <button type="button" className="btn btn--primary" onClick={switchNetwork}>
-            Schimbă rețeaua
-          </button>
-        </div>
+        <Alert
+          variant="warning"
+          title={`Ești pe ${networkName(chainId)}`}
+          text={`Aplicația funcționează doar pe rețeaua de test ${expectedNetwork.name}. Tranzacțiile sunt blocate până schimbi rețeaua.`}
+          action={<Button onClick={switchNetwork}>Schimbă rețeaua</Button>}
+        />
       )}
 
       {error && (
-        <div className="banner banner--error" role="alert">
-          <span>{error}</span>
-          <button type="button" className="btn btn--secondary" onClick={clearError}>
-            Închide
-          </button>
-        </div>
+        <Alert
+          variant="error"
+          title={error}
+          action={
+            <Button variant="secondary" onClick={clearError}>
+              Închide
+            </Button>
+          }
+        />
       )}
     </>
   )
