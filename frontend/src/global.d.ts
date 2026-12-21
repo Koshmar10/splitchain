@@ -17,5 +17,6 @@ declare global {
 
   interface ImportMetaEnv {
     readonly VITE_CHAIN_ID?: string
+    readonly VITE_PINATA_GATEWAY?: string
   }
 }
