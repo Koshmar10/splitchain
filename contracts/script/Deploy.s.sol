@@ -5,6 +5,7 @@ import {Script, console} from "forge-std/Script.sol";
 import {ListingFactory} from "../src/ListingFactory.sol";
 
 /// @notice Face deploy la ListingFactory, care își creează singur AssetNFT.
+/// @dev Sepolia: forge script script/Deploy.s.sol --rpc-url sepolia --account sepolia-dev --broadcast --verify
 contract Deploy is Script {
     function run() external returns (ListingFactory factory) {
         vm.startBroadcast();
