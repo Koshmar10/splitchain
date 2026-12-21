@@ -59,6 +59,9 @@ jobs:
       - name: Type-check and build
         run: npm run build
 
+      - name: Tests
+        run: npm test
+
       - name: Upload build
         uses: actions/upload-artifact@v7
         with:
